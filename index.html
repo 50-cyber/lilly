@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Her Garden — love you Ishhu maa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Inter:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="garden-canvas" aria-label="Interactive 360-degree 3D flower garden scene from Night to Day"></canvas>
+
+  <!-- Forces eager download of Great Vibes before canvas text sampling -->
+  <span class="font-preloader" aria-hidden="true">love you Ishhu maa</span>
+
+  <!-- Minimal Night / Day + Time Pill (starts at Night 04:00 -> sunrise -> Day 07:30) -->
+  <div id="clock-hud" class="clock-hud is-night" aria-live="polite">
+    <span id="phase-label" class="phase-badge">Night</span>
+    <span class="phase-sep" aria-hidden="true">&middot;</span>
+    <span id="clock-time">04:00</span>
+    <span id="clock-icon" class="clock-icon" aria-hidden="true">&#9790;</span>
+  </div>
+
+  <!-- Cinematic Intro Title Overlay (appears over starry Night spiral, fades before dawn) -->
+  <div id="intro-overlay" class="intro-overlay">
+    <p class="intro-kicker">POV</p>
+    <h1 class="intro-title">she loves flowers&hellip;</h1>
+    <p class="intro-subtitle">so I coded her a garden that never wilts</p>
+  </div>
+
+  <!-- Loading Veil (matches starry Night opening) -->
+  <div id="loading-veil" class="loading-veil">
+    <div class="loading-dot"></div>
+    <span>planting the garden&hellip;</span>
+  </div>
+
+  <!-- Subtle error fallback if WebGL or Three.js fails to load -->
+  <div id="error-banner" class="error-banner" hidden></div>
+
+  <!-- Three.js r128 (classic global build so index.html works via file:// AND http://) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous"></script>
+
+  <!-- Modular project scripts (classic global order — zero CORS issues on file://) -->
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/textures.js"></script>
+  <script src="js/shaders.js"></script>
+  <script src="js/garden.js"></script>
+  <script src="js/fireflies.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
